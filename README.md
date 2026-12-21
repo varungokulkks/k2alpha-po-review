@@ -4,6 +4,14 @@ A one-screen tool for checking each purchase order (PO) against the approved quo
 
 The logic and the API are Python (FastAPI). The screen is a Next.js (React) page that only displays what the API returns. The supplied fixtures are the data; there is no database.
 
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md) | Step-by-step guide to run the app on your machine, with troubleshooting |
+| [docs/PROCESS_FLOW.md](docs/PROCESS_FLOW.md) | Process flow diagrams: review, clearance decision, mid-review correction, LLM follow-up |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Technical architecture diagrams: system context, components, stateless replay, API, deployment |
+
 ## Try it
 
 1. **Review a PO.** Open any order in the queue. The review pane shows the version on screen, the SKU, quantity and extracted unit price against the quote (mismatches are circled), the queue rule's recommendation and the reasons.
@@ -80,7 +88,7 @@ Interactive docs are at `/api/docs` while the API runs.
 
 ## Run locally
 
-Needs Python 3.11 or later and Node.js 20.9 or later. In PowerShell:
+Full guide: [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md). Short version: needs Python 3.11 or later and Node.js 20.9 or later. In PowerShell:
 
 ```powershell
 py -3 -m venv .venv
