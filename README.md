@@ -51,6 +51,7 @@ The API keeps no state between requests, which suits serverless hosting. The bro
 - The browser names the PO version on screen. The API rebuilds the queue, refuses the draft if that version is no longer current, reads the PO and quote itself, re-runs the active rule and builds the prompt.
 - Gemini is called over REST with the key from `GEMINI_API_KEY`, sent as a header. Calls time out after 15 s; on 404, 429 or 5xx the API tries `gemini-flash-latest` once.
 - The prompt asks for an operator note: why the PO needs review, what to check, and the next step. For a low-confidence scan, the first check is the original document, before contacting the buyer.
+- The prompt text lives in `prompts/`: `followup_system.txt` is the system instruction and `followup_user.txt` is the per-PO template, whose `{placeholders}` are filled from the PO, quote and rule result. Both are read when the API starts, so restart it after editing them.
 - On any failure the UI shows **Draft unavailable** with the reason, keeps an editable note field, and leaves review and approval working.
 - A best-effort per-IP throttle (12 a minute per instance) protects the free-tier quota on the public demo.
 
@@ -68,7 +69,8 @@ Interactive docs are at `/api/docs` while the API runs.
 | Location | Contents |
 |---|---|
 | `src/logic/` | PO version handling, clearance rules, evaluation, fixtures and action replay (Python) |
-| `src/server/` | FastAPI app (`main.py`), the views it returns, Gemini client and follow-up prompt (Python) |
+| `src/server/` | FastAPI app (`main.py`), the views it returns, Gemini client and follow-up prompt builder (Python) |
+| `prompts/` | LLM prompt text: system instruction and per-PO template |
 | `src/app/`, `src/components/` | Next.js page, styles and review UI (TypeScript) |
 | `tests/` | Python tests for versions, rules, metrics, the LLM client and the API |
 | `data/` | PO, PO-009 delivery, quote and verified-outcome fixtures |

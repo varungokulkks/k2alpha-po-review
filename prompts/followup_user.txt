@@ -1,0 +1,10 @@
+PO: {po_id} (version {version})
+Source: {source}
+Unit price extraction confidence: {confidence}
+Fields, PO vs approved quote {quote_id}:
+{field_lines}
+Rule result ({rule_id}, {rule_name}): {recommendation}
+Reasons:
+{reason_lines}
+
+Write the follow-up note.

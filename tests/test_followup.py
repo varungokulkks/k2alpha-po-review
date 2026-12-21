@@ -16,6 +16,18 @@ def prompt_for(po):
     return build_followup_prompt(po, QUOTE, ACTIVE_RULE)
 
 
+def test_prompts_load_from_files():
+    from src.server.followup_prompt import SYSTEM_INSTRUCTION, USER_TEMPLATE
+
+    assert SYSTEM_INSTRUCTION.startswith("You write short internal follow-up notes")
+    assert "₹" in SYSTEM_INSTRUCTION  # read as UTF-8
+    prompt = prompt_for(PO009["v2"])
+    assert "{" not in prompt and "}" not in prompt  # every placeholder filled
+    assert prompt.startswith("PO: PO-009 (version 2)")
+    assert prompt.endswith("Write the follow-up note.")
+    assert USER_TEMPLATE.count("{") == 10
+
+
 def ok(text):
     return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": text}]}}]})
 

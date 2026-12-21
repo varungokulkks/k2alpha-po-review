@@ -19,3 +19,6 @@ npm-debug.log*
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Written by next dev; not part of the project
+AGENTS.md
