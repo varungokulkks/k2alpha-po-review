@@ -1,0 +1,16 @@
+{
+  "description": "Ground truth from human verification. Used only to score clearance rules; never an input to a rule or to the queue.",
+  "outcomes": {
+    "PO-001": "clear",
+    "PO-002": "review",
+    "PO-003": "review",
+    "PO-004": "review",
+    "PO-005": "clear",
+    "PO-006": "review",
+    "PO-007": "clear",
+    "PO-008": "review"
+  },
+  "notes": {
+    "PO-006": "A human checked the scan and confirmed the actual unit price was ₹1,800 (extracted as ₹1,300 at 0.98 confidence)."
+  }
+}

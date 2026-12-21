@@ -1,0 +1,18 @@
+{
+  "description": "PO deliveries present when the app starts. Each PO has one line item. PO-001 to PO-008 are v1 and form the rule-evaluation set. PO-009 v1 starts in manual review.",
+  "deliveries": [
+    { "deliveryId": "DLV-001-1", "poId": "PO-001", "version": 1, "source": "digital", "sku": "A100", "quantity": 10, "unitPrice": 1300, "priceConfidence": 0.99 },
+    { "deliveryId": "DLV-002-1", "poId": "PO-002", "version": 1, "source": "digital", "sku": "A100", "quantity": 10, "unitPrice": 1350, "priceConfidence": 0.99 },
+    { "deliveryId": "DLV-003-1", "poId": "PO-003", "version": 1, "source": "digital", "sku": "A100", "quantity": 12, "unitPrice": 1300, "priceConfidence": 0.99 },
+    { "deliveryId": "DLV-004-1", "poId": "PO-004", "version": 1, "source": "digital", "sku": "B200", "quantity": 10, "unitPrice": 1300, "priceConfidence": 0.98 },
+    { "deliveryId": "DLV-005-1", "poId": "PO-005", "version": 1, "source": "scan", "sku": "A100", "quantity": 10, "unitPrice": 1300, "priceConfidence": 0.98 },
+    { "deliveryId": "DLV-006-1", "poId": "PO-006", "version": 1, "source": "scan", "sku": "A100", "quantity": 10, "unitPrice": 1300, "priceConfidence": 0.98 },
+    { "deliveryId": "DLV-007-1", "poId": "PO-007", "version": 1, "source": "scan", "sku": "A100", "quantity": 10, "unitPrice": 1300, "priceConfidence": 0.62 },
+    { "deliveryId": "DLV-008-1", "poId": "PO-008", "version": 1, "source": "scan", "sku": "A100", "quantity": 10, "unitPrice": 1800, "priceConfidence": 0.61 },
+    { "deliveryId": "DLV-009-1", "poId": "PO-009", "version": 1, "source": "digital", "sku": "A100", "quantity": 10, "unitPrice": 1300, "priceConfidence": 0.99 }
+  ],
+  "initialStatus": {
+    "PO-009": "in_review"
+  },
+  "evaluationSet": ["PO-001", "PO-002", "PO-003", "PO-004", "PO-005", "PO-006", "PO-007", "PO-008"]
+}

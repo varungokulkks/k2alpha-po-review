@@ -1,0 +1,7 @@
+{
+  "description": "Deliveries the operator can simulate for the PO-009 correction demo. v1 is already in the queue at start; v2 is the buyer's correction.",
+  "deliveries": {
+    "v1": { "deliveryId": "DLV-009-1", "poId": "PO-009", "version": 1, "source": "digital", "sku": "A100", "quantity": 10, "unitPrice": 1300, "priceConfidence": 0.99 },
+    "v2": { "deliveryId": "DLV-009-2", "poId": "PO-009", "version": 2, "source": "digital", "sku": "A100", "quantity": 12, "unitPrice": 1300, "priceConfidence": 0.99 }
+  }
+}
